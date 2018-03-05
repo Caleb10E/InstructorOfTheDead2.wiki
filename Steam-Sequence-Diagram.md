@@ -1,1 +1,1 @@
-[[images/steamseq.png]]
+[[images\steamseq.png]]
