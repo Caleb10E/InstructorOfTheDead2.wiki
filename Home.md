@@ -23,6 +23,8 @@
 ## **Steam**
    Steamworks integration is being used for net-play connections.  Currently Steamworks is integrating using a client-server model, with one of the clients acting as a host for the rest to connect.  One of the goals of the project is to create dedicated servers on client demand, and be able to administrate and control the server from outside the game.
 
+[Steam Sequence Diagram](https://github.com/Caleb10E/InstructorOfTheDead2/wiki/Steam-Sequence-Diagram)
+
 # Requirements
 
 ## **Functional requirements:**
