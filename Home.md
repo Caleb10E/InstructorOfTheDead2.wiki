@@ -1,4 +1,4 @@
-# **The Instructor of the Dead**
+# **The Instructor of the Dead 2**
 
 ## **By** 
 
@@ -9,16 +9,16 @@
 
 ## **Scope**
 
-  The Instructor of the Dead is a 2d platforming game where players assume the role of Dr. Liu in his quest to save the zombie students that are plaguing the school. Player will defeat enemy students while trying to stay alive and make it to the end of the stage. Upon getting to the end of the stages, the players “win.”
+   The Instructor of the Dead 2 is the follow-up hit to the smash indy game Instructor of the Dead!  In this game, Dr. Liu must do battle with the other professors in a free-for-all elimination match for ultimate glory!  Players assume the role of a Fresno State CSCI professor and do battle with other players in a match to knock each other off of the arena and be the last instructor standing!
 
 ## **Systems**
-   The game will utilize Unreal Engine for the base game engine.  The game uses the Steam network for internet net-play connections.  
+   The game will utilize Unreal Engine for the base game engine.  The game uses the Steam network for internet net-play connections.  Unreal Engine uses Visual Studio for project compilation and code creation.
 
 ## **Unreal**
    We are using Unreal Engine version 4.17 for the engine of the game.  Unreal Engine is programmed in c++ and utilizes a visual scripting language to control the flow of the game.  Unreal Engine is a powerful tool, allowing creation of assets and services.  Currently we are using c++ for coding the in-game systems and using the steam networking service for net-play connections.
 
 ## **Visual Studio**
-  Unreal Engine uses Microsoft Visual Studio for its c++ encoding.  We derive base classes defined in Unreal for our assets, using Visual Studio to code said assets.  These classes and subclasses are then plugged into the Unreal Engine's gameplay flow to produce the game.
+  Unreal Engine uses Microsoft Visual Studio for its c++ encoding.  We derive base classes defined in Unreal for our assets and use Visual Studio to code said assets.  These classes and subclasses are then plugged into the Unreal Engine's gameplay flow to produce the game.
 
 ## **Steam**
    Steamworks integration is being used for net-play connections.  Currently Steamworks is integrating using a client-server model, with one of the clients acting as a host for the rest to connect.  One of the goals of the project is to create dedicated servers on client demand, and be able to administrate and control the server from outside the game.
@@ -35,8 +35,8 @@ Movement, jumping, abilities that allow progress through the level.
 
  ID:GPR1
 
-Description: Allows the player character to move through the level. A, D keys to move the character left, right respectively.
-Rationale: Player need to be able to move around.
+Description: Character movement system, governs how the player moves their character.  Characters will be able to move in 3d space.
+Rationale: Players must be able to move their characters to do battle with each other.
 Dependencies: None.
 
 **Moving twice faster**
