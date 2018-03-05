@@ -35,67 +35,42 @@ Movement, jumping, abilities that allow progress through the level.
 
  ID:GPR1
 
-Description: Character movement system, governs how the player moves their character.  Characters will be able to move in 3d space.
-Rationale: Players must be able to move their characters to do battle with each other.
+Description: Character movement system, governs how the player moves their character.  Characters will be able to move in 3d space.  Characters will also retain the ability to move when airborne.
+Rationale: Players must be able to move their characters to do play the game.
 Dependencies: None.
-
-**Moving twice faster**
-
-ID:GPR2 
-
-Description: Allows the player character to move twice as faster as normal walk. Shift key and either A or D keys to move the character left, right respectively.
-Rationale: Player need to be able to move around.
-Dependencies: GPR1.
 
  **Jumping**
 
-ID:GPR3
+ID:GPR2
 
-Description: Makes the character jump, with optional double-jump. Jump with space-bar
-Rationale: Players will need to jump over enemies/obstacles
-Dependencies: GPR1
+Description: Makes the character jump.  The character will become voluntarily airborne and be able to control their character somewhat while in the air.
+Rationale: Jumping will be a vital mechanic for dodging and positioning.
+Dependencies: None.
 
  **Shooting**
 
-ID:GPR4
+ID:GPR3
 
-Description: Shoots a projectile in the direction the character is facing. Shoot with the enter key.
-Rationale: Players will use shooting to defeat enemies in the game.
+Description: Creates a projectile class that spawns and "fires" in the direction the player is facing.  This will be used for both damaging projectiles and pushing rockets.
+Rationale: Shooting is the primary method players use to battle each other and win the game.
 Dependencies: GPR1
-
- **Aiming**
-
-ID:GPR5
-
-Description: Shoots a projectile up when shooting. Aim with w for up.
-Rationale: Players will need to shoot objects and enemies above them.
-Dependencies: GPR1, GPR4
-
-**Enemy characters**
-
-ID:GPR6
-
-Description: Enemies that will attempt to impede the player character.
-Rationale: Players will have to overcome enemies as part of the challenge of the game.
-Dependencies: None
-Types of enemy: 4 different enemy types.
 
 **Collision**
 
-ID:GPR7
+ID:GPR4
 
-Description: When a player and an enemy collide, or the player and a stage hazard collide, or an enemy and the projectile collide, cause damage to the afflicted parties.
+Description: When a player collides with a projectile, a collision will occur.  If the projectile is a bullet, player damage with accrue.  When a player collides with a rocket, the rocket will launch the player.
+Rationale: Collision is how player characters can win or lose.
 
-Rationale: Players will take damage when contacting the enemy, and enemies will take damage when hit by a projectile.
+Dependencies: GPR1, GPR3
 
-Dependencies: GPR4, GPR6
 ### **UI Requirements**
 
 **Main Menu**
 
 ID:UIR1
 
-Description: Main Menu will allow the user to choose new game, stage select, mobile bonus, or quit the game.
+Description: Main menu will allow players to connect to games or play maps.
 Rationale: Player will need to be able to navigate to the desired screen of the game.
 Dependencies: None.
 
@@ -105,7 +80,7 @@ ID:UIR2
 
 Description: Intro cinematic sets the purpose for the game.
 Rationale: The intro will show the player the goal for playing the game.
-*Dependencies: UIR1.
+Dependencies: UIR1.
 
 **Stage Select**
 
@@ -119,17 +94,9 @@ Dependencies: UIR1
 
 ID:UIR5
 
-Description: Shows current in-game information to the player such as healthbar, Coins, etc.
+Description: Shows current in-game information to the player such as current health, lives etc.
 Rationale: Gives players ways to view public gameplay information.
-Dependencies: GPR6
-
-**Gameover Screen**
-
-ID:UIR6
-
-Description: Shows a splash screen that the gameplay has ended. Leads back into the main Level.
-Rationale: Gives the player information that the game has ended, and introduce two options: Play again and End.
-Dependencies: UIR1, GPR6
+Dependencies: None.
 
 ### **Level Requirements**
 
@@ -139,8 +106,8 @@ Level functions, design, etc.
 
 ID:LR1
 
-Description: The current stage that the player is attempting to finish to progress through the game.
-Rationale: The stages represent the totality of the gameplay, and challenge the players to complete them in order to continue.
+Description: The current stage that the players are competing in.
+Rationale: The stages are the arenas in which players compete.  They represent the obstacles players are competing in in order to win.
 Dependencies: None.
 
 **Level start**
@@ -151,21 +118,13 @@ Description: Starts the player character at a certain point.
 Rationale: Allows the player character to spawn or respawn during gameplay.
 Dependencies: LR1
 
-**Level finish**
+**Level hazards**
 
 ID:LR3
 
-Description: Completes the level when the player collides with this plane.
-Rationale: The player's target goal within each level.
-Dependencies: LR1
-
-**Level hazards**
-
-ID:LR4
-
-Description: Static or dynamic level hazards to challenge the player.
-Rationale: Levels will have dynamic difficulties to challenge the player in unique ways.
-Dependencies: LR1, GPR6
+Description: The boundaries of the level which eliminate the player.  This is how a player loses lives.
+Rationale: These boundaries represent the goal of the player, to knock another player into them in order to win.
+Dependencies: LR1, GPR4
 Future Features
 
 ## **NON-Functional requirements:**
@@ -199,4 +158,4 @@ Dependencies: NFR1
 - Unreal Engine, EPIC Games Launcher.
 
 Future Features
-- Android OS for mobile version.
+
