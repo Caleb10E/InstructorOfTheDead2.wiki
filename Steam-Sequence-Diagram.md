@@ -1,1 +1,1 @@
-[[/images/Sequence/SteamSeq.png]]
+[[images/steamseq.png]]
