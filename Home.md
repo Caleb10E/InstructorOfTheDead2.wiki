@@ -33,38 +33,53 @@
 
 Movement, jumping, abilities that allow progress through the level.
 
-#### **Movement**
+#### **Character**
 
  ID:GPR1
 
-Description: Character movement system, governs how the player moves their character.  Characters will be able to move in 3d space.  Characters will also retain the ability to move when airborne.
-Rationale: Players must be able to move their characters to do play the game.
+Description: A character pawn the player controls.  This class shall be inherited from the unreal pawn base class, and extended with additional functionality as described in this wiki.  
+Rationale: These pawns represent the player as they play the game.
 Dependencies: None.
+
+#### **Movement**
+
+ ID:GPR2
+
+Description: Character movement system, governs how the player moves their character.  Characters will be able to move in 3d space.  Characters will also retain the ability to move when airborne.  This control should be based on the set of inputs defined in the game.
+Rationale: Players must be able to move their characters to do play the game.
+Dependencies: GPR1.
 
  **Jumping**
 
-ID:GPR2
-
-Description: Makes the character jump.  The character will become voluntarily airborne and be able to control their character somewhat while in the air.
-Rationale: Jumping will be a vital mechanic for dodging and positioning.
-Dependencies: None.
-
- **Shooting**
-
 ID:GPR3
 
-Description: Creates a projectile class that spawns and "fires" in the direction the player is facing.  This will be used for both damaging projectiles and pushing rockets.
-Rationale: Shooting is the primary method players use to battle each other and win the game.
-Dependencies: GPR1
+Description: Makes the character jump.  The character will become voluntarily airborne and be able to control their character somewhat while in the air.  The player will also be able to jump a second time to further control their character and attempt to make it back onto the platform if knocked off.  The properties for the second jump shall be a jump height limit of .5 units.
+Rationale: Jumping will be a vital mechanic for dodging and positioning.
+Dependencies: GPR1.
 
-**Collision**
+ **Weapon**
 
 ID:GPR4
 
-Description: When a player collides with a projectile, a collision will occur.  If the projectile is a bullet, player damage with accrue.  When a player collides with a rocket, the rocket will launch the player.
-Rationale: Collision is how player characters can win or lose.
+Description: This subclass is inherited from actor unreal base class. The weapon class will then be further subclassed into rocket launcher and gun subclasses.  These subclasses will fire rockets or bullets respectively.
+Rationale: Shooting is the primary method players use to battle each other and win the game.
+Dependencies: GPR1
 
-Dependencies: GPR1, GPR3
+#### **Rocket**
+
+ID:GPR5
+
+Description: This subclass is inherited from Weapon (GPR4) class.  The rocket class is spawned when a player using the rocket launcher weapon class "fires," with a restriction of how many times a rocket can be spawned limited to once every three seconds.  This class is spawned with the properties of the direction the character (GPR1) is facing, and launches in that direction.  After 1 second or if the projectile collides with any other object, it explodes, causing damage and launching any characters in a outwards vector of the line that intersects the character and the center of the explosion.  The vector amount, measured in velocity, is multiplied by the amount of damage the character has.  The base value of the velocity is 100 units, and this gets multiplied for each percentage of damage the character has.  For example, if the player has 98% damage, the velocity should be 198 units.
+Rationale: This is the primary way players will utilize to eliminate other players and score points.
+Dependencies: GPR1
+
+### **Bullet**
+
+ID: GPR6
+
+Description: This subclass is inherited from Weapon (GPR4) class.  The bullet class is spawned when a player using the gun weapon class "fires."  This class is spawned with the properties of the direction the character (GPR1) is facing, and fires in that direction, creating a line.  The line is then checked for collision with a character.  If a collision with a character happens, damage is applied to the collided character.
+Rationale: The gun will be quick ways to increase damage on the character, and will most likely be utilized when a player's rocket is on cooldown or is in a position where launching the rocket is not opportune.
+Dependencies: GPR1
 
 ### **UI Requirements**
 
